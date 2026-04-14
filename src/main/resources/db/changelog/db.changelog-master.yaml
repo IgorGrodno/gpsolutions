@@ -1,0 +1,103 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1-create-hotels
+      author: you
+      changes:
+        - createTable:
+            tableName: hotels
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT AUTO_INCREMENT
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: description
+                  type: VARCHAR(1000)
+
+              - column:
+                  name: brand
+                  type: VARCHAR(255)
+
+              # ===== ADDRESS (Embedded) =====
+              - column:
+                  name: house_number
+                  type: VARCHAR(50)
+
+              - column:
+                  name: street
+                  type: VARCHAR(255)
+
+              - column:
+                  name: city
+                  type: VARCHAR(255)
+
+              - column:
+                  name: country
+                  type: VARCHAR(255)
+
+              - column:
+                  name: post_code
+                  type: VARCHAR(50)
+
+              # ===== CONTACTS (Embedded) =====
+              - column:
+                  name: phone
+                  type: VARCHAR(50)
+
+              - column:
+                  name: email
+                  type: VARCHAR(255)
+
+              # ===== ARRIVAL TIME (Embedded) =====
+              - column:
+                  name: check_in
+                  type: TIME
+
+              - column:
+                  name: check_out
+                  type: TIME
+
+  # ===============================
+  # HOTEL AMENITIES (ElementCollection)
+  # ===============================
+  - changeSet:
+      id: 2-create-hotel-amenities
+      author: you
+      changes:
+        - createTable:
+            tableName: hotel_amenities
+            columns:
+              - column:
+                  name: hotel_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: amenity
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+
+        - addForeignKeyConstraint:
+            baseTableName: hotel_amenities
+            baseColumnNames: hotel_id
+            referencedTableName: hotels
+            referencedColumnNames: id
+            constraintName: fk_hotel_amenities_hotel
+
+        - createIndex:
+            tableName: hotel_amenities
+            indexName: idx_hotel_amenities_hotel_id
+            columns:
+              - column:
+                  name: hotel_id
